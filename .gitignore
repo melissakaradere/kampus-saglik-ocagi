@@ -1,0 +1,16 @@
+# build output
+bin/
+target/
+*.class
+# IDE
+.metadata/
+.settings/
+.idea/
+*.iml
+.vs/
+# never commit database exports or local config
+*.bacpac
+*.bak
+*.mdf
+*.ldf
+.env

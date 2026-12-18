@@ -189,4 +189,6 @@ erDiagram
     Hastaliklar ||--o{ Tani : "HastalikID"
     AsiStok ||--o{ UygulananAsilar : "SeriNo"
     Ogrenciler ||--o{ UygulananAsilar : "OgrenciID"
-    Asilar ||--o{ UygulananAsilar : "AsiID"```
+    Asilar ||--o{ UygulananAsilar : "AsiID"
+```
+

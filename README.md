@@ -17,6 +17,16 @@ Built for the Industrial Information Systems (Endüstriyel Bilgi Sistemleri) cou
 | **Vaccine stock** (`AsiStokPanel`) | Shows all vaccine lots and highlights those expiring within 3 months. |
 | **Supply stock** (`StokPanel`, `MalzemeEkleDialog`) | Lists medical supplies and adds new ones. |
 
+## Screenshots
+
+All data shown is synthetic.
+
+| Appointment form | Admin panel |
+|---|---|
+| ![Appointment form: student looked up by ID number, nurse selected for a vaccination](docs/img/02-appointment-form.png) | ![Admin panel listing appointments with status](docs/img/03-admin-panel.png) |
+| **Supply stock** | **Vaccine lots expiring within 3 months** |
+| ![Medical supply stock list](docs/img/04-supply-stock.png) | ![Vaccine stock filtered to lots expiring soon](docs/img/05-vaccine-expiring.png) |
+
 ## Database design
 
 24 tables, 27 foreign keys, 11 check constraints and 12 unique constraints. The core of the model:
@@ -73,6 +83,19 @@ Design choices worth noting:
 
 Demo admin login: `admin` / `1234`. Override it with `KSO_ADMIN_USER` and `KSO_ADMIN_PASSWORD`.
 
+## Tests
+
+`db/tests.sql` runs 15 checks against the database after `schema.sql` and `seed.sql`:
+
+- **Appointment workflow:** completing an appointment creates and links the visit, an appointment cannot be completed twice, and linking to a visit that does not exist is rejected by the foreign key.
+- **Double-booking:** the conflict query finds an occupied slot and frees an empty one.
+- **Stock:** adding supplies, the expiring-vaccine query, and rejection of negative stock, zero-quantity usage and duplicate vaccine serial numbers.
+- **Data rules:** short ID numbers, invalid statuses and reversed shift times are rejected; Turkish characters are stored correctly.
+
+Everything runs in one transaction that is rolled back, so the database is unchanged afterwards. Open the file in SSMS and press F5; the last line should read `15 / 15 tests passed`.
+
+![Test output in SSMS: 15 of 15 passed](docs/img/06-db-tests.png)
+
 ## Changes since the course submission
 
 Cleaned up for publication:
@@ -81,11 +104,11 @@ Cleaned up for publication:
 - Completing an appointment now creates the visit row and links it inside one transaction. Before, it set `ZiyaretID` to `MAX()+1` without creating the visit, which breaks the foreign key and can collide under concurrent use.
 - The nurse/doctor role check reads the staff title from the database. Before, it used hard-coded staff IDs, and it now runs before a new student is saved.
 - The connection string lives in one class (`db.Database`) and can be set from the environment. The admin login can be overridden the same way.
-- Added a Maven build, a generated schema script, synthetic seed data and the ER diagrams.
+- Added a Maven build, a generated schema script, synthetic seed data, database tests, screenshots and the ER diagrams.
 
 ## Known limitations
 
-- Admin login is a demo check, not real authentication. A production version would check the `Kullanici` table against salted password hashes and assign roles from there.
+- Admin login is a demo check, not real authentication. A next step would be to check the `Kullanici` table against salted password hashes (e.g. PBKDF2) and use its `Rol` column for role-based access to each screen.
 - The `Kullanici.Sifre` column is designed for hashes, but the original project stored plain text; the seed data uses placeholders only.
 - UI text is in Turkish.
 
@@ -100,7 +123,10 @@ src/
 db/
   schema.sql                24 tables with keys and constraints
   seed.sql                  synthetic demo data
-docs/er-diagram.md          full ER diagram
+  tests.sql                 15 database tests (rolled back after running)
+docs/
+  er-diagram.md             full ER diagram
+  img/                      screenshots
 pom.xml
 ```
 

@@ -71,10 +71,10 @@ INSERT INTO SarfMalzemeStok (MalzemeAdi, BirimFiyat, StokAdedi, SonKullanmaTarih
 
 -- Completed visits (ZiyaretID 1-4)
 INSERT INTO Ziyaretler (OgrenciID, PersonelID, ZiyaretTarihi, Sikayet, Teshis, Tedavi, ZiyaretTuruID) VALUES
-(1, 1, DATEADD(DAY, -20, GETDATE()), 'Bogaz agrisi, ates',  'Akut tonsillit',  'Antibiyotik, istirahat', 1),
-(2, 3, DATEADD(DAY, -15, GETDATE()), 'Tetanoz asisi',        NULL,              'Td asisi uygulandi',     2),
-(3, 2, DATEADD(DAY, -10, GETDATE()), 'Bas agrisi',           'Gerilim tipi bas agrisi', 'Analjezik',     1),
-(4, 1, DATEADD(DAY, -5,  GETDATE()), 'Ishal, karin agrisi',  'Gastroenterit',   'Sivi destegi',           1);
+(1, 1, DATEADD(MINUTE, 570, CAST(CAST(DATEADD(DAY, -20, GETDATE()) AS DATE) AS DATETIME)), 'Bogaz agrisi, ates',  'Akut tonsillit',  'Antibiyotik, istirahat', 1),
+(2, 3, DATEADD(MINUTE, 600, CAST(CAST(DATEADD(DAY, -15, GETDATE()) AS DATE) AS DATETIME)), 'Tetanoz asisi',        NULL,              'Td asisi uygulandi',     2),
+(3, 2, DATEADD(MINUTE, 675, CAST(CAST(DATEADD(DAY, -10, GETDATE()) AS DATE) AS DATETIME)), 'Bas agrisi',           'Gerilim tipi bas agrisi', 'Analjezik',     1),
+(4, 1, DATEADD(MINUTE, 840, CAST(CAST(DATEADD(DAY, -5, GETDATE()) AS DATE) AS DATETIME)), 'Ishal, karin agrisi',  'Gastroenterit',   'Sivi destegi',           1);
 
 INSERT INTO Tani (ZiyaretID, HastalikID, Aciklama) VALUES
 (1, 2, N'Tonsiller hiperemik'), (3, 3, N'Stres ilişkili'), (4, 4, N'Hafif dehidratasyon');
@@ -114,10 +114,10 @@ INSERT INTO IzinliPersonel (PersonelID, IzinBaslangic, IzinBitis, Aciklama) VALU
 
 -- Appointments: two completed (linked to visits), three waiting for the admin panel demo
 INSERT INTO Randevular (OgrenciID, PersonelID, RandevuTarihi, RandevuNedeni, RandevuDurumu, ZiyaretID) VALUES
-(1, 1, DATEADD(DAY, -20, GETDATE()), 'Bogaz agrisi',        N'Gerçekleşti', 1),
-(2, 3, DATEADD(DAY, -15, GETDATE()), N'Tetanoz aşısı',      N'Gerçekleşti', 2),
-(5, 2, DATEADD(DAY,  2,  GETDATE()), 'Kontrol muayenesi',   'Bekliyor',     NULL),
-(6, 4, DATEADD(DAY,  3,  GETDATE()), N'Grip aşısı',         'Bekliyor',     NULL),
-(7, 1, DATEADD(DAY,  4,  GETDATE()), 'Bel agrisi',          'Bekliyor',     NULL),
-(8, 2, DATEADD(DAY, -1,  GETDATE()), 'Alerji',              N'İptal',       NULL);
+(1, 1, DATEADD(MINUTE, 570, CAST(CAST(DATEADD(DAY, -20, GETDATE()) AS DATE) AS DATETIME)), 'Bogaz agrisi',        N'Gerçekleşti', 1),
+(2, 3, DATEADD(MINUTE, 600, CAST(CAST(DATEADD(DAY, -15, GETDATE()) AS DATE) AS DATETIME)), N'Tetanoz aşısı',      N'Gerçekleşti', 2),
+(5, 2, DATEADD(MINUTE, 540, CAST(CAST(DATEADD(DAY, 2, GETDATE()) AS DATE) AS DATETIME)), 'Kontrol muayenesi',   'Bekliyor',     NULL),
+(6, 4, DATEADD(MINUTE, 630, CAST(CAST(DATEADD(DAY, 3, GETDATE()) AS DATE) AS DATETIME)), N'Grip aşısı',         'Bekliyor',     NULL),
+(7, 1, DATEADD(MINUTE, 840, CAST(CAST(DATEADD(DAY, 4, GETDATE()) AS DATE) AS DATETIME)), 'Bel agrisi',          'Bekliyor',     NULL),
+(8, 2, DATEADD(MINUTE, 660, CAST(CAST(DATEADD(DAY, -1, GETDATE()) AS DATE) AS DATETIME)), 'Alerji',              N'İptal',       NULL);
 GO
